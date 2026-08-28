@@ -68,6 +68,10 @@ function StationBlockBuilder({ audioEnabled, onComplete }) {
         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 3 }}>{round + 1} / {challenges.length}</div>
       </div>
 
+      <div style={{ fontSize: '0.9rem', fontWeight: 800, textAlign: 'center', marginBottom: 8, color: 'var(--text-secondary)' }}>
+        🧱 Use the + and − buttons to build the number with Hundreds, Tens, and Ones!
+      </div>
+
       <div className="block-zones">
         {zones.map(z => (
           <div key={z.key} className="block-zone" style={{ borderColor: z.border, background: `${z.color}20` }}>
@@ -151,6 +155,10 @@ function StationPVChart({ audioEnabled, onComplete }) {
         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 3 }}>{ci + 1} / {challenges.length}</div>
       </div>
 
+      <div style={{ fontSize: '0.9rem', fontWeight: 800, textAlign: 'center', marginBottom: 8, color: 'var(--text-secondary)' }}>
+        📊 Type each digit into its correct column — Hundreds, Tens, Ones!
+      </div>
+
       <div className="pvc-chart">
         {cols.map(c => (
           <div key={c.key} className="pvc-col" style={{ borderColor: c.border, background: `${c.color}20` }}>
@@ -232,6 +240,10 @@ function StationNumberLine({ audioEnabled, onComplete }) {
         <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 3 }}>Place this number on the number line:</div>
         <div className="num-line-target">{cur.t}</div>
         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{ci + 1} / {challenges.length}</div>
+      </div>
+
+      <div style={{ fontSize: '0.9rem', fontWeight: 800, textAlign: 'center', marginBottom: 8, color: 'var(--text-secondary)' }}>
+        📏 Find where the number sits — tap the correct spot on the line!
       </div>
 
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', marginBottom: 8 }}>
@@ -348,6 +360,20 @@ function StationPatterns({ audioEnabled, onComplete }) {
         💡 Rule: {cur.lbl}
       </div>
 
+      {/* Live color-coded feedback */}
+      {inp !== '' && (
+        <p style={{
+          fontSize: '0.95rem',
+          fontWeight: 800,
+          textAlign: 'center',
+          transition: 'color 0.2s',
+          marginBottom: 10,
+          color: parseInt(inp) === cur.ans ? 'var(--gold)' : 'var(--red)',
+        }}>
+          {parseInt(inp) === cur.ans ? '✨ That looks right!' : '❌ Not quite — check the pattern!'}
+        </p>
+      )}
+
       <button className="btn btn-primary" onClick={check}>✓ Check Pattern</button>
       {feedback === 'correct' && <p style={{ color: 'var(--green)',  marginTop: 8 }}>✅ Correct! Great pattern spotting!</p>}
       {feedback === 'wrong'   && <p style={{ color: 'var(--coral)', marginTop: 8 }}>Look at the differences between numbers!</p>}
@@ -393,7 +419,7 @@ export default function SimulatePhase({ onComplete, audioEnabled }) {
       </div>
 
       {/* Station tabs */}
-      <div className="simulate-station-tabs">
+      <div className="simulate-station-tabs" style={{ animation: 'fadeSlideDown 0.4s ease' }}>
         {STATIONS.map((s, i) => (
           <button
             key={i}

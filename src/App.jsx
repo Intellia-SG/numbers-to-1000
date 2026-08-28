@@ -12,7 +12,7 @@ const PHASES = [
   { id: 'wonder',   label: 'Wonder',   icon: '🔍', num: '01' },
   { id: 'story',    label: 'Story',    icon: '📖', num: '02' },
   { id: 'simulate', label: 'Simulate', icon: '🧪', num: '03' },
-  { id: 'play',     label: 'Play',     icon: '🎮', num: '04' },
+  { id: 'play',     label: 'Practice', icon: '🎮', num: '04' },
   { id: 'reflect',  label: 'Reflect',  icon: '📓', num: '05' },
 ];
 
@@ -64,19 +64,13 @@ export default function App() {
       <FloatingNumbers />
       <div className="app-container">
 
-        {/* Audio toggle */}
-        <button
-          onClick={handleToggleAudio}
-          className="audio-toggle-btn"
-          aria-label={audioEnabled ? 'Mute audio' : 'Unmute audio'}
-          aria-pressed={!audioEnabled}
-        >
-          {audioEnabled ? '🔊' : '🔇'}
-        </button>
-
         {/* Journey progress bar */}
         {phase !== 'intro' && (
           <div className="journey-bar">
+            {/* Home button */}
+            <button className="journey-home-btn" onClick={goHome} aria-label="Go home">
+              🏠
+            </button>
             {PHASES.map((p, i) => (
               <div key={p.id} className={`journey-step ${p.id === phase ? 'active' : i < currentPhaseIndex ? 'completed' : ''}`}>
                 <div className="journey-step-dot">
@@ -88,15 +82,18 @@ export default function App() {
                 )}
               </div>
             ))}
+            {/* Volume button */}
+            <button
+              className="journey-volume-btn"
+              onClick={handleToggleAudio}
+              aria-label={audioEnabled ? 'Mute audio' : 'Unmute audio'}
+              aria-pressed={!audioEnabled}
+            >
+              {audioEnabled ? '🔊' : '🔇'}
+            </button>
           </div>
         )}
 
-        {/* Home button */}
-        {phase !== 'intro' && (
-          <button className="home-btn" onClick={goHome} aria-label="Go home">
-            🏠 Home
-          </button>
-        )}
 
         {/* Phase routing */}
         {phase === 'intro' && (
