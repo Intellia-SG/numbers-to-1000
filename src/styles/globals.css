@@ -1,0 +1,232 @@
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg-cosmic);
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  color: var(--color-text-light);
+  overflow: hidden;
+  font-family: Nunito, Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.app-container {
+  background: var(--bg-cosmic);
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  font-family: Nunito, sans-serif;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-container::before {
+  content: "";
+  background: var(--bg-cosmic-overlay);
+  pointer-events: none;
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+}
+
+main.app-main {
+  padding-top: var(--header-h, 56px);
+}
+
+.story-card-container {
+  max-height: calc(100dvh - var(--header-h, 56px) - 16px);
+}
+
+.sim-card, .reflect-card {
+  max-height: calc(100dvh - var(--header-h, 56px) - 16px);
+}
+
+.text-main-heading {
+  font-family: "Fredoka One", Fredoka, Nunito, sans-serif;
+  font-size: var(--fs-main-heading);
+  color: var(--color-text-light);
+  margin: 0;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.text-section-heading {
+  font-family: "Fredoka One", Fredoka, Nunito, sans-serif;
+  font-size: var(--fs-section-heading);
+  color: var(--color-text-light);
+  margin: 0;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* Phase Glowing Accent Bands */
+.phase-band {
+  width: 90px;
+  height: 6px;
+  margin: 0 auto 8px auto;
+  border-radius: 9999px;
+}
+
+.phase-band--wonder { background-color: var(--color-wonder); box-shadow: 0 0 16px var(--color-wonder); }
+.phase-band--story { background-color: var(--color-story); box-shadow: 0 0 16px var(--color-story); }
+.phase-band--simulate { background-color: var(--color-simulate); box-shadow: 0 0 16px var(--color-simulate); }
+.phase-band--play { background-color: var(--color-play); box-shadow: 0 0 16px var(--color-play); }
+.phase-band--reflect { background-color: var(--color-reflect); box-shadow: 0 0 16px var(--color-reflect); }
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* Buttons */
+.btn-gold {
+  color: #0c0424;
+  font-family: "Fredoka One", Fredoka, Nunito, sans-serif;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(135deg, #fde047 0%, #facc15 50%, #eab308 100%);
+  border: none;
+  border-radius: 50px;
+  padding: 10px 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(250, 204, 21, 0.55);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0) scale(1);
+}
+
+.btn-secondary {
+  color: #ffffff;
+  font-family: "Fredoka One", Fredoka, Nunito, sans-serif;
+  font-weight: 900;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50px;
+  padding: 10px 24px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Background floating symbols */
+.floating-bg-container {
+  pointer-events: none;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.floating-bg-item {
+  color: rgba(255, 255, 255, 0.05);
+  user-select: none;
+  font-family: "Fredoka One", Fredoka, monospace;
+  font-weight: 700;
+  animation: 22s ease-in-out infinite floatSlow;
+  position: absolute;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-24px) rotate(6deg); }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.35s ease-out both;
+}
+
+.font-display {
+  font-family: "Fredoka One", Fredoka, Nunito, sans-serif;
+}
+
+/* Base-ten blocks helper container */
+.btblocks {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 8px 12px;
+  flex-wrap: wrap;
+}
+.btgrp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.btlbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* Hide number input arrows cleanly */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 7, 36, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.4);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(250, 204, 21, 0.75);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.4) rgba(15, 7, 36, 0.4);
+}
